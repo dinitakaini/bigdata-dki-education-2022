@@ -1,4 +1,3 @@
-
 # Analisis Data Pendidikan DKI Jakarta Tahun 2022
 
 ## Deskripsi Proyek
@@ -52,59 +51,63 @@ Metode yang digunakan meliputi:
 
 ## Persyaratan
 
+Proyek ini menggunakan:
 - Python 3.15.2
-- Library pandas
-- Library matplotlib
-- Library scikit-learn
-- Library openpyxl
+- pandas
+- matplotlib
+- scikit-learn
+- openpyxl
 
-## Cara Menjalankan Proyek
+### Cara Menjalankan Proyek
 
-Pastikan terminal berada di folder utama proyek.
+Pastikan Python sudah terpasang dan terminal berada di folder utama proyek.
 
-### 1. Instalasi library
+### 1. Membuat virtual environment
+
+```bash
+python -m venv .venv
+```
+
+### 2. Mengaktifkan virtual environment
+
+Untuk Windows CMD:
+
+```bash
+.venv\Scripts\activate
+```
+
+### 3. Menginstal library
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-### 2. Membersihkan data
+### 4. Menjalankan script analisis
+
+Jalankan script berikut secara berurutan:
 
 ```bash
+python src/cek_data.py
 python src/clean_data.py
-```
-
-### 3. Feature engineering
-
-```bash
+python src/eda.py
 python src/feature_engineering.py
-```
-
-### 4. Menjalankan model
-
-```bash
 python src/model.py
-```
-
-### 5. Evaluasi model
-
-```bash
 python src/evaluation.py
-```
-
-### 6. Pengujian kestabilan model
-
-```bash
 python src/stability.py
-```
-
-### 7. Membuat visualisasi feature importance
-
-```bash
+python src/analisis_rasio.py
+python src/visualisasi.py
 python src/visualisasi_importance.py
+python src/export_tables.py
+python src/profile_data.py
+python src/cek_outlier.py
+python src/cek_konsistensi.py
 ```
 
-Catatan: Jalankan setiap tahap secara berurutan agar file hasil dari tahap sebelumnya tersedia.
+Catatan: Jalankan setiap script secara berurutan agar file hasil dari tahap sebelumnya tersedia. Beberapa script juga menghasilkan tabel dan visualisasi untuk mendukung analisis.
+
+### Pengujian Reproduksibilitas
+
+Proyek telah diuji menggunakan virtual environment baru dengan menginstal library dari `requirements.txt`. Seluruh 14 script berhasil dijalankan tanpa error dan `pip check` menunjukkan tidak ada masalah dependensi.
 
 ## Hasil Analisis
 
